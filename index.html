@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Beautiful Pookkalam Constructor</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 12s ease infinite;
+      position: relative;
+      font-family: 'Georgia', serif;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      25% { background-position: 100% 50%; }
+      50% { background-position: 100% 100%; }
+      75% { background-position: 0% 100%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .title {
+      position: absolute;
+      top: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #fff;
+      text-transform: uppercase;
+      text-shadow: 0 0 20px rgba(255,255,255,0.8), 0 0 40px rgba(255,215,0,0.6);
+      letter-spacing: 0.3rem;
+      background: linear-gradient(45deg, #ffd700, #ff6b6b, #4ecdc4, #45b7d1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: titlePulse 3s ease-in-out infinite;
+      z-index: 100;
+    }
+
+    @keyframes titlePulse {
+      0%, 100% { transform: translateX(-50%) scale(1); }
+      50% { transform: translateX(-50%) scale(1.05); }
+    }
+
+    .bg-flowers {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .bg-flower {
+      position: absolute;
+      opacity: 0;
+      animation: floralDance 15s ease-in-out infinite;
+      pointer-events: none;
+      user-select: none;
+      color: rgba(255,255,255,0.3);
+      font-size: 2rem;
+    }
+
+    @keyframes floralDance {
+      0%, 100% { opacity: 0; transform: translateY(0) rotate(0deg) scale(0.8); }
+      25% { opacity: 0.4; transform: translateY(-20px) rotate(90deg) scale(1.2); }
+      50% { opacity: 0.6; transform: translateY(-10px) rotate(180deg) scale(1); }
+      75% { opacity: 0.3; transform: translateY(-30px) rotate(270deg) scale(0.9); }
+    }
+
+    .pookkalam {
+      position: relative;
+      width: 700px;
+      height: 700px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: transform 0.4s ease;
+      z-index: 10;
+      filter: drop-shadow(0 0 30px rgba(0,0,0,0.3));
+    }
+
+    .pookkalam:hover {
+      transform: scale(1.02) rotate(2deg);
+    }
+
+    .ring1, .ring2, .ring3, .ring4, .ring5, .ring6, .center {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0;
+      transform: scale(0) rotate(180deg);
+      transition: all 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+    .ring1 {
+      inset: 0px;
+      background: conic-gradient(
+        #ff6b35 0deg 30deg,
+        #f7931e 30deg 60deg,
+        #ffd23f 60deg 90deg,
+        #ff6b35 90deg 120deg,
+        #e55d75 120deg 150deg,
+        #ff6b35 150deg 180deg,
+        #f7931e 180deg 210deg,
+        #ffd23f 210deg 240deg,
+        #ff6b35 240deg 270deg,
+        #e55d75 270deg 300deg,
+        #ff6b35 300deg 330deg,
+        #f7931e 330deg 360deg
+      );
+      box-shadow: 0 0 40px rgba(255, 107, 53, 0.4), inset 0 0 20px rgba(0,0,0,0.1);
+      z-index: 1;
+      border: 3px solid rgba(255,255,255,0.2);
+    }
+
+    .ring2 {
+      inset: 60px;
+      background: conic-gradient(
+        #8b5cf6 0deg 45deg,
+        #a855f7 45deg 90deg,
+        #c084fc 90deg 135deg,
+        #8b5cf6 135deg 180deg,
+        #7c3aed 180deg 225deg,
+        #8b5cf6 225deg 270deg,
+        #a855f7 270deg 315deg,
+        #c084fc 315deg 360deg
+      );
+      box-shadow: 0 0 35px rgba(139, 92, 246, 0.4), inset 0 0 15px rgba(0,0,0,0.1);
+      z-index: 2;
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+
+    .ring3 {
+      inset: 120px;
+      background: repeating-conic-gradient(
+        #10b981 0deg 20deg,
+        #34d399 20deg 40deg,
+        #6ee7b7 40deg 60deg,
+        #10b981 60deg 80deg
+      );
+      box-shadow: 0 0 30px rgba(16, 185, 129, 0.4), inset 0 0 10px rgba(0,0,0,0.1);
+      z-index: 3;
+      border: 2px solid rgba(255,255,255,0.4);
+    }
+
+    .ring4 {
+      inset: 180px;
+      background: conic-gradient(
+        #ef4444 0deg 60deg,
+        #f87171 60deg 120deg,
+        #fca5a5 120deg 180deg,
+        #ef4444 180deg 240deg,
+        #dc2626 240deg 300deg,
+        #ef4444 300deg 360deg
+      );
+      box-shadow: 0 0 25px rgba(239, 68, 68, 0.4), inset 0 0 8px rgba(0,0,0,0.1);
+      z-index: 4;
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+
+    .ring5 {
+      inset: 240px;
+      background: repeating-conic-gradient(
+        #f59e0b 0deg 15deg,
+        #fbbf24 15deg 30deg,
+        #fde047 30deg 45deg,
+        #f59e0b 45deg 60deg
+      );
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.4), inset 0 0 6px rgba(0,0,0,0.1);
+      z-index: 5;
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+
+    .ring6 {
+      inset: 300px;
+      background: conic-gradient(
+        #ffffff 0deg 30deg,
+        #f8fafc 30deg 60deg,
+        #ffffff 60deg 90deg,
+        #f1f5f9 90deg 120deg,
+        #ffffff 120deg 150deg,
+        #f8fafc 150deg 180deg,
+        #ffffff 180deg 210deg,
+        #f1f5f9 210deg 240deg,
+        #ffffff 240deg 270deg,
+        #f8fafc 270deg 300deg,
+        #ffffff 300deg 330deg,
+        #f1f5f9 330deg 360deg
+      );
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.8), inset 0 0 5px rgba(0,0,0,0.1);
+      z-index: 6;
+      border: 1px solid rgba(200,200,200,0.3);
+      filter: drop-shadow(0 0 10px rgba(255,255,255,0.5));
+    }
+
+    .center {
+      inset: 320px;
+      background: radial-gradient(
+        circle at center,
+        #ffd700 0%,
+        #ffed4e 30%,
+        #ff6b6b 60%,
+        #e91e63 80%,
+        #8b5cf6 100%
+      );
+      box-shadow: 
+        0 0 40px rgba(255, 215, 0, 0.8),
+        0 0 80px rgba(255, 107, 107, 0.6),
+        inset 0 0 20px rgba(255,255,255,0.3);
+      z-index: 7;
+      border: 2px solid rgba(255,255,255,0.8);
+    }
+
+    .ring1.constructed { opacity: 1; transform: scale(1) rotate(0deg); animation: rotate 40s linear infinite; }
+    .ring2.constructed { opacity: 1; transform: scale(1) rotate(0deg); animation: rotateReverse 35s linear infinite; }
+    .ring3.constructed { opacity: 1; transform: scale(1) rotate(0deg); animation: rotate 50s linear infinite; }
+    .ring4.constructed { opacity: 1; transform: scale(1) rotate(0deg); animation: rotateReverse 25s linear infinite; }
+    .ring5.constructed { opacity: 1; transform: scale(1) rotate(0deg); animation: rotate 60s linear infinite; }
+    .ring6.constructed { opacity: 1; transform: scale(1) rotate(0deg); animation: rotateReverse 30s linear infinite; }
+    .center.constructed { 
+      opacity: 1; 
+      transform: scale(1) rotate(0deg); 
+      animation: centerPulse 3s ease-in-out infinite, rotate 20s linear infinite; 
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes rotateReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes centerPulse {
+      0%, 100% { 
+        transform: scale(1);
+        box-shadow: 
+          0 0 40px rgba(255, 215, 0, 0.8),
+          0 0 80px rgba(255, 107, 107, 0.6),
+          inset 0 0 20px rgba(255,255,255,0.3);
+      }
+      50% { 
+        transform: scale(1.1);
+        box-shadow: 
+          0 0 60px rgba(255, 215, 0, 1),
+          0 0 120px rgba(255, 107, 107, 0.8),
+          inset 0 0 30px rgba(255,255,255,0.5);
+      }
+    }
+
+    .controls {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 20px;
+      z-index: 100;
+    }
+
+    .btn {
+      padding: 15px 30px;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      min-width: 180px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+    }
+
+    .btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .progress-bar {
+      position: absolute;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 400px;
+      height: 12px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 6px;
+      overflow: hidden;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff6b6b, #ffd23f, #10b981, #8b5cf6, #ef4444, #f59e0b, #ffd700);
+      border-radius: 6px;
+      transition: width 1.5s ease;
+      box-shadow: 0 0 20px rgba(255,255,255,0.5);
+    }
+
+    .construction-message {
+      position: absolute;
+      top: 100px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: white;
+      text-shadow: 0 0 20px rgba(0,0,0,0.8);
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      pointer-events: none;
+      text-align: center;
+      z-index: 100;
+      background: rgba(0,0,0,0.3);
+      padding: 10px 20px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .construction-message.show {
+      opacity: 1;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: radial-gradient(circle, #ffd700, #fff, #ffd700);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: sparkleLife 3s ease-out forwards;
+      z-index: 50;
+    }
+
+    @keyframes sparkleLife {
+      0% { transform: scale(0) rotate(0deg); opacity: 1; }
+      50% { transform: scale(1.5) rotate(180deg); opacity: 1; }
+      100% { transform: scale(0) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="title">Code-A-Pookkalam</div>
+  
+  <div class="progress-bar">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <div class="construction-message" id="constructionMessage">Click "Begin Sacred Creation" to start!</div>
+
+  <div class="bg-flowers"></div>
+
+  <div class="pookkalam" id="pookkalam">
+    <div class="ring1" id="ring1"></div>
+    <div class="ring2" id="ring2"></div>
+    <div class="ring3" id="ring3"></div>
+    <div class="ring4" id="ring4"></div>
+    <div class="ring5" id="ring5"></div>
+    <div class="ring6" id="ring6"></div>
+    <div class="center" id="center"></div>
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="startBtn">Begin Sacred Creation</button>
+    <button class="btn" id="resetBtn">Reset Mandala</button>
+  </div>
+
+  <script>
+    let currentStep = 0;
+    let isAnimating = false;
+    let constructionStarted = false;
+
+    const elements = ['ring1', 'ring2', 'ring3', 'ring4', 'ring5', 'ring6', 'center'];
+    const messages = [
+      '🌺 Creating the foundation of devotion...',
+      '🌸 Weaving the ring of prosperity...',
+      '🌿 Growing the circle of nature...',
+      '❤️ Forming the heart of passion...',
+      '☀️ Illuminating with golden light...',
+      '🤍 Blessing with pure intentions...',
+      '💎 Awakening the sacred center...'
+    ];
+
+    const startBtn = document.getElementById('startBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const progressFill = document.getElementById('progressFill');
+    const constructionMessage = document.getElementById('constructionMessage');
+    const pookkalam = document.getElementById('pookkalam');
+
+    function createBackgroundFlowers() {
+      const bgFlowers = document.querySelector('.bg-flowers');
+      const flowerSymbols = ['🌸', '🌺', '🌻', '🌼', '💮', '🏵️', '🌷'];
+      
+      for (let i = 0; i < 12; i++) {
+        const flower = document.createElement('div');
+        flower.className = 'bg-flower';
+        flower.textContent = flowerSymbols[Math.floor(Math.random() * flowerSymbols.length)];
+        flower.style.left = Math.random() * 100 + 'vw';
+        flower.style.top = Math.random() * 100 + 'vh';
+        flower.style.animationDelay = Math.random() * 15 + 's';
+        flower.style.animationDuration = (Math.random() * 10 + 15) + 's';
+        bgFlowers.appendChild(flower);
+      }
+    }
+
+    function createSparkles(x, y) {
+      for (let i = 0; i < 12; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle';
+        sparkle.style.left = (x + (Math.random() - 0.5) * 150) + 'px';
+        sparkle.style.top = (y + (Math.random() - 0.5) * 150) + 'px';
+        sparkle.style.animationDelay = (Math.random() * 1) + 's';
+        document.body.appendChild(sparkle);
+        
+        setTimeout(() => sparkle.remove(), 3000);
+      }
+    }
+
+    function constructStep() {
+      if (currentStep >= elements.length) return;
+
+      isAnimating = true;
+      const elementId = elements[currentStep];
+      const element = document.getElementById(elementId);
+      
+      constructionMessage.textContent = messages[currentStep];
+      constructionMessage.classList.add('show');
+
+      const rect = pookkalam.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      createSparkles(centerX, centerY);
+
+      setTimeout(() => {
+        element.classList.add('constructed');
+        currentStep++;
+        
+        progressFill.style.width = (currentStep / elements.length) * 100 + '%';
+        
+        if (currentStep === elements.length) {
+          startBtn.textContent = 'Complete the Blessing';
+          startBtn.style.background = 'linear-gradient(45deg, #ffd700 0%, #ff6b6b 100%)';
+          startBtn.disabled = false;
+        }
+        
+        setTimeout(() => {
+          constructionMessage.classList.remove('show');
+          isAnimating = false;
+          
+          if (currentStep < elements.length) {
+            setTimeout(constructStep, 2000);
+          }
+        }, 1500);
+      }, 800);
+    }
+
+    function completeConstruction() {
+      constructionMessage.textContent = '✨ Sacred Pookkalam Completed! May it bring prosperity! ✨';
+      constructionMessage.classList.add('show');
+      
+      const rect = pookkalam.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      
+      for (let i = 0; i < 30; i++) {
+        setTimeout(() => createSparkles(centerX, centerY), i * 150);
+      }
+      
+      startBtn.style.display = 'none';
+      
+      setTimeout(() => {
+        constructionMessage.classList.remove('show');
+      }, 4000);
+    }
+
+    function reset() {
+      constructionStarted = false;
+      currentStep = 0;
+      isAnimating = false;
+      
+      elements.forEach(id => {
+        document.getElementById(id).classList.remove('constructed');
+      });
+      
+      constructionMessage.classList.remove('show');
+      progressFill.style.width = '0%';
+      
+      startBtn.textContent = 'Begin Sacred Creation';
+      startBtn.style.background = 'linear-gradient(45deg, #667eea 0%, #764ba2 100%)';
+      startBtn.style.display = 'block';
+      startBtn.disabled = false;
+      
+      setTimeout(() => {
+        constructionMessage.textContent = 'Click "Begin Sacred Creation" to start!';
+        constructionMessage.classList.add('show');
+      }, 500);
+    }
+
+    startBtn.addEventListener('click', () => {
+      if (!constructionStarted) {
+        constructionStarted = true;
+        startBtn.textContent = 'Creating Magic...';
+        startBtn.disabled = true;
+        constructStep();
+      } else if (currentStep === elements.length && startBtn.textContent === 'Complete the Blessing') {
+        completeConstruction();
+      }
+    });
+
+    resetBtn.addEventListener('click', reset);
+
+    createBackgroundFlowers();
+    constructionMessage.classList.add('show');
+
+    document.addEventListener('mousemove', (e) => {
+      if (Math.random() > 0.97) {
+        const trail = document.createElement('div');
+        trail.style.position = 'absolute';
+        trail.style.left = e.clientX + 'px';
+        trail.style.top = e.clientY + 'px';
+        trail.style.width = '4px';
+        trail.style.height = '4px';
+        trail.style.background = 'radial-gradient(circle, #ffd700, rgba(255,255,255,0.8))';
+        trail.style.borderRadius = '50%';
+        trail.style.pointerEvents = 'none';
+        trail.style.animation = 'sparkleLife 2s ease-out forwards';
+        trail.style.zIndex = '1';
+        document.body.appendChild(trail);
+        
+        setTimeout(() => trail.remove(), 2000);
+      }
+    });
+  </script>
+</body>
+</html>
